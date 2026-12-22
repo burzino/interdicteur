@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { OPZIONI_DEFAULT, type Opzioni } from "../../../bigliettini/modelli";
+  import type { Opzioni } from "../../../bigliettini/modelli";
   import { ripulisci } from "../../../bigliettini/scrittura";
   import { MAX_NOME } from "../../../gioco/modelli";
   import { codiceValido, normalizzaCodice } from "../../../rete/codice";
@@ -15,14 +15,16 @@
   import SceltaOpzioni from "./SceltaOpzioni.svelte";
 
   let scelta = $state(rotte.codice || !stanza.sonoHost ? "unisciti" : "crea");
-  // dal link d'invito, poi libero
+  // dal link d'invito o dall'ultimo tentativo, poi libero
   let codice = $derived(rotte.codice);
   let nome = $state(stanza.archivio.leggiNome());
-  let opzioni = $state.raw<Opzioni>(OPZIONI_DEFAULT);
+  let opzioni = $state.raw<Opzioni>(stanza.opzioni);
   let chiediNuova = $state(false);
 
   const salvata = stanza.archivio.leggiStanza()?.codice;
-  const pronto = $derived(ripulisci(nome) !== "" && (scelta === "crea" || codiceValido(codice)));
+  const pronto = $derived(
+    stanza.supportata && ripulisci(nome) !== "" && (scelta === "crea" || codiceValido(codice)),
+  );
 
   function vai(): void {
     if (!pronto) return;

@@ -169,7 +169,7 @@ Fasi della stanza: **lobby** (squadre e opzioni) → **scrittura** → **partita
 - **CA-42** Se cade il suggeritore il turno va in pausa e riprende al suo ritorno (D13). L'host può terminarlo.
 - **CA-43** Se cade un altro giocatore la partita continua; rientra con il token. L'host può saltarlo quando tocca a lui.
 - **CA-44** Se cade l'host gli altri vedono "In attesa dell'host" e riprovano da soli. Riaprendo l'app l'host riprende la stanza con lo stesso codice, anche se risulta ancora occupato; il turno è in pausa.
-- **CA-45** Dalla scrittura in poi entra solo chi ha un token valido. Messaggi distinti per codice inesistente, stanza piena, partita iniziata, nome già usato, broker non raggiungibile, collegamento fallito.
+- **CA-45** Dalla scrittura in poi entra solo chi ha un token valido. Messaggi distinti per codice inesistente, stanza piena, partita iniziata, nome già usato, broker non raggiungibile, collegamento fallito, browser senza WebRTC. Dopo un ingresso fallito codice e nome restano scritti.
 - **CA-46** I dati della stanza usano chiavi proprie, si cancellano alla chiusura e, se corrotti, si scartano. I salvataggi della Classica restano validi.
 - **CA-47** PeerJS si carica solo entrando in Bigliettini. La Classica non fa chiamate di rete.
 - **CA-48** L'host è avvisato di tenere l'app aperta. Schermo acceso per tutti mentre si è nella stanza, dove supportato.

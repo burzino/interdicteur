@@ -24,7 +24,11 @@
       {#each vincitori as v (v.squadra)}<Bollo squadra={v.squadra} grande />{/each}
     </div>
     <p>{vincitori.length > 1 ? tb.vincono : t.vince}</p>
-    <h2>{vincitori.map((v) => nomePredefinito(v.squadra)).join(", ")}</h2>
+    <h2>
+      {#each vincitori as v, i (v.squadra)}
+        <span>{nomePredefinito(v.squadra)}{i < vincitori.length - 1 ? "," : ""}</span>{" "}
+      {/each}
+    </h2>
   </div>
   <ol aria-label={t.classifica}>
     {#each righe as r (r.squadra)}
@@ -86,7 +90,14 @@
   }
   h2 {
     font: var(--testo-nome-grande);
+    font-size: min(2.25rem, 11vw); /* "Squadra 1" intero anche con il testo molto ingrandito */
     color: var(--colore-primario);
+  }
+  /* a capo tra una squadra e l'altra; dentro un nome solo se non entra nello schermo */
+  h2 span {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   ol {
     display: flex;
@@ -100,6 +111,7 @@
     margin-top: var(--spazio-5);
     border-collapse: collapse;
     font: var(--testo-corpo-piccolo);
+    font-size: min(0.875rem, 4.5vw); /* tre manche in larghezza anche con il testo molto ingrandito */
     font-variant-numeric: tabular-nums;
   }
   caption {

@@ -139,6 +139,8 @@ export const AVVISO: Record<Avviso, string> = {
   broker: "Il servizio che mette in contatto i telefoni non risponde. Controlla la connessione e riprova.",
   collegamento:
     "La stanza esiste, ma i due telefoni non riescono a collegarsi. Provate a mettervi sullo stesso Wi-Fi o a cambiare rete.",
+  "non-supportato":
+    "Questo browser non sa collegare i telefoni tra loro. Aggiornalo o usane un altro. La Classica funziona lo stesso.",
   piena: "La stanza è piena: massimo 12 giocatori.",
   iniziata: "La partita è già iniziata: può rientrare solo chi c'era.",
   "nome-doppio": "C'è già qualcuno con questo nome. Scegline un altro.",

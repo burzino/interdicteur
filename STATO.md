@@ -10,8 +10,11 @@ Aggiornato il 2026-12-22.
   - Bigliettini, broker locale, 4 contesti separati: tre manche, ricaricamento del suggeritore e dell'host, correzioni, rivincita, chiusura; errori d'ingresso, rimozione, salto, uscita e rientro; broker perso e ritrovato; app in secondo piano (simulato).
   - Bigliettini, broker pubblico, stesso computer: ingresso di 4 giocatori e inizio del turno.
 - **Online** su https://burzi.eu/interdicteur/ dal 2026-12-22, con deploy automatico a ogni push su `main`. Verificati online: manifest, icone, service worker, riapertura offline, avvio di una partita Classica, ingresso in una stanza con il link d'invito.
+- **Da pubblicare** (corretto in locale il 2026-12-22): codice e nome restano dopo un ingresso fallito; avviso per i browser senza WebRTC; "Riprova" efficace se Bigliettini non si carica (WebKit riusava il 503 anche ricaricando la pagina); pareggio, parole e nomi lunghi, testo al 200%.
+  - Prove sulla build con telefoni emulati (Chromium e WebKit; Bigliettini solo in Chromium, perché WebKit per Windows non ha WebRTC): partite da 5 e 8, stanza da 12 e rifiuto del tredicesimo, offline, testo al 200%, orizzontale, tastiera aperta.
 
 ## Da fare
+- Valutare una disposizione orizzontale per il turno della Classica: su telefoni bassi le vietate non si vedono tutte senza scorrere.
 - Provare su telefoni reali:
   - **iOS (Safari e app installata)**: audio dopo il primo tocco, dopo una chiamata e con l'interruttore silenzioso; schermo acceso; assenza di vibrazione; gesto Indietro dal bordo; aree sicure.
   - **Android (Chrome e app installata)**: vibrazione, schermo acceso, tasto Indietro, blocco schermo a metà turno, icona adattiva.

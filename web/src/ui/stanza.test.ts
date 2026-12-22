@@ -89,6 +89,54 @@ it("CA-44 il codice nell'indirizzo riporta nella stanza salvata, come host o com
   expect(estraneo.s.attivo).toBe(false);
 });
 
+it("CA-45 dopo ogni ingresso fallito codice e nome restano, pronti da correggere", async () => {
+  const { host } = await partita();
+  const prova = async (codice: string, nome: string, motivo: string) => {
+    const t = telefono();
+    t.s.unisciti(codice, nome);
+    await passa(0);
+    expect([t.s.collegamento, t.s.avviso, t.codice, t.s.archivio.leggiNome()]).toEqual([null, motivo, codice, nome]);
+    return t;
+  };
+  await prova(host.codice, "Zoe", "iniziata");
+  const t = await prova("ZZZZZZ", "Zoe", "codice-inesistente");
+  t.s.scordaAvviso();
+  expect(t.s.avviso).toBeNull();
+  const lobby = telefono();
+  lobby.s.crea("Ada", OPZIONI_DEFAULT);
+  await passa(0);
+  await prova(lobby.codice, "ada", "nome-doppio");
+  for (const guasto of ["broker", "collegamento"] as const) {
+    rete.guasto = guasto;
+    await prova(lobby.codice, "Zoe", guasto);
+  }
+});
+
+it("CA-45 creazione fallita: restano nome e opzioni, non il codice di un tentativo precedente", async () => {
+  const t = telefono();
+  t.s.unisciti("ZZZZZZ", "Zoe");
+  await passa(0);
+  rete.guasto = "broker";
+  const opzioni = { ...OPZIONI_DEFAULT, aTesta: 2 };
+  t.s.crea("Zoe", opzioni);
+  await passa(0);
+  expect([t.s.avviso, t.s.sonoHost, t.codice, t.s.opzioni]).toEqual(["broker", true, "", opzioni]);
+});
+
+it("senza WebRTC l'avviso c'e' subito e non si tenta nessun collegamento", async () => {
+  rete.supportata = false;
+  const t = telefono();
+  t.s.archivio.salvaOspite({ codice: "ABC234", token: "x" });
+  expect(t.s.avviso).toBe("non-supportato");
+  t.s.apri("ABC234");
+  t.s.unisciti("ABC234", "Zoe");
+  t.s.crea("Zoe", OPZIONI_DEFAULT);
+  t.s.scordaAvviso();
+  await passa(0);
+  expect([t.s.attivo, t.s.avviso, rete.fili.length]).toEqual([false, "non-supportato", 0]);
+  expect(t.s.archivio.leggiOspite()).not.toBeNull();
+});
+
 it("CA-45 CA-46 errori e chiusura riportano all'ingresso con il motivo", async () => {
   const a = telefono();
   a.s.unisciti("ABC234", "Zoe");

@@ -72,6 +72,7 @@
     flex: 1;
     min-width: 0;
     font: var(--testo-titolo-schermata);
+    font-size: min(1.75rem, 9vw); /* con il testo molto ingrandito il titolo resta leggibile per intero */
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

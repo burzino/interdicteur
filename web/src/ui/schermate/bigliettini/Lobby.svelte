@@ -145,6 +145,7 @@
   }
   .codice {
     font: var(--testo-display);
+    font-size: min(2.75rem, 14vw);
     letter-spacing: 0.12em;
     color: var(--colore-primario);
     user-select: all;
@@ -182,14 +183,17 @@
     padding: 0;
     list-style: none;
   }
+  /* con il testo molto ingrandito il nome resta su una riga sua, e i comandi vanno sotto */
   li {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: var(--spazio-2);
     min-height: var(--altezza-tocco);
   }
   .nome {
-    flex: 1;
+    flex: 1 1 5rem;
     min-width: 0;
     overflow-wrap: anywhere;
   }

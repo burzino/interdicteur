@@ -1,4 +1,4 @@
-import type { Opzioni } from "../bigliettini/modelli";
+import { OPZIONI_DEFAULT, type Opzioni } from "../bigliettini/modelli";
 import type { ErroreTesto } from "../bigliettini/scrittura";
 import type { Casuale } from "../gioco/casuale";
 import { SECONDI_AVVISO, secondi, type Orologio } from "../gioco/partita";
@@ -33,12 +33,15 @@ export interface DipendenzeStanza {
 export class StatoStanza {
   collegamento = $state<StatoCollegamento | null>(null);
   vista = $state.raw<Vista | null>(null);
-  avviso = $state<Avviso | null>(null);
+  #avviso = $state<Avviso | null>(null);
   erroriConsegna = $state.raw<readonly ErroreTesto[]>([]);
   chiediUscita = $state(false);
   sonoHost = $state(false);
   /** Millisecondi rimasti nel turno, stimati tra un battito e l'altro. */
   residuo = $state(0);
+
+  /** Quelle dell'ultima stanza creata: se la creazione fallisce non si riscelgono. */
+  opzioni: Opzioni = OPZIONI_DEFAULT;
 
   readonly #d: DipendenzeStanza;
   #telefono: Telefono | null = null;
@@ -52,6 +55,12 @@ export class StatoStanza {
 
   get archivio(): ArchivioStanza {
     return this.#d.archivio;
+  }
+  get supportata(): boolean {
+    return this.#d.rete.supportata;
+  }
+  get avviso(): Avviso | null {
+    return this.supportata ? this.#avviso : "non-supportato";
   }
   get attivo(): boolean {
     return this.#telefono !== null;
@@ -73,7 +82,7 @@ export class StatoStanza {
 
   /** Se il codice e' quello di una stanza salvata, ci rientra. */
   apri(codice: string): void {
-    if (this.attivo || codice === "") return;
+    if (this.attivo || codice === "" || !this.supportata) return;
     if (this.#d.archivio.leggiStanza()?.codice === codice) {
       void this.#nuovoHost().riprendi();
       return;
@@ -82,12 +91,23 @@ export class StatoStanza {
     if (sessione?.codice === codice) void this.#nuovoOspite().riprendi(sessione, this.#d.archivio.leggiNome());
   }
   crea(nome: string, opzioni: Opzioni): void {
+    if (!this.supportata) return;
     this.#d.archivio.salvaNome(nome);
+    this.opzioni = opzioni;
     void this.#nuovoHost().crea(nome, opzioni);
+    this.#d.onCodice("");
   }
   unisciti(codice: string, nome: string): void {
+    if (!this.supportata) return;
     this.#d.archivio.salvaNome(nome);
     void this.#nuovoOspite().unisciti(codice, nome);
+    // subito nell'indirizzo: se l'ingresso fallisce, il modulo lo ritrova da correggere
+    this.#d.onCodice(codice);
+  }
+
+  /** L'avviso vale finche' si resta nel modulo d'ingresso. */
+  scordaAvviso(): void {
+    this.#avviso = null;
   }
 
   #nuovoHost(): Host {
@@ -104,7 +124,7 @@ export class StatoStanza {
   }
 
   #ascolto(): Ascolto {
-    this.avviso = null;
+    this.#avviso = null;
     this.erroriConsegna = [];
     return {
       collegamento: (s) => (this.collegamento = s),
@@ -115,11 +135,11 @@ export class StatoStanza {
       consegnaRifiutata: (errori) => (this.erroriConsegna = errori),
       fallito: (e) => {
         this.#azzera();
-        this.avviso = e;
+        this.#avviso = e;
       },
       chiusa: (m) => {
         this.#azzera();
-        this.avviso = m;
+        this.#avviso = m;
         if (m !== "non-in-stanza") this.#d.onCodice("");
       },
     };

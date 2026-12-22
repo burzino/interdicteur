@@ -47,6 +47,7 @@
       return false;
     };
     return () => {
+      stanza.scordaAvviso();
       rotte.guardia = null;
       document.removeEventListener("visibilitychange", allaVisibilita);
       window.removeEventListener("pagehide", sospendi);

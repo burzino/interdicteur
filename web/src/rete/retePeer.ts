@@ -1,5 +1,5 @@
 // Trasporto vero, su PeerJS. Importato solo dal pezzo dell'app dedicato a Bigliettini (CA-47).
-import { Peer, type DataConnection, type PeerOptions } from "peerjs";
+import { Peer, util, type DataConnection, type PeerOptions } from "peerjs";
 import { ErroreRete, type GuastoRete, type Rete } from "./trasporto";
 
 const PREFISSO = "interdicteur-";
@@ -19,13 +19,16 @@ function opzioni(): PeerOptions {
 function guasto(e: { type: string }): GuastoRete {
   if (e.type === "unavailable-id") return "codice-occupato";
   if (e.type === "peer-unavailable") return "codice-inesistente";
-  if (e.type === "webrtc" || e.type === "browser-incompatible") return "collegamento";
+  if (e.type === "browser-incompatible") return "non-supportato";
+  if (e.type === "webrtc") return "collegamento";
   return "broker";
 }
 
 const congeda = (conn: DataConnection) => setTimeout(() => conn.close(), ADDIO_MS);
 
 export const retePeer: Rete = {
+  supportata: util.supports.data,
+
   apri(codice, ascolto) {
     return new Promise((risolvi, rifiuta) => {
       const peer = new Peer(PREFISSO + codice, opzioni());

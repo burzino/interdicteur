@@ -56,6 +56,7 @@
     font: var(--testo-titolo);
   }
   .nota {
+    overflow-wrap: anywhere;
     font: var(--testo-corpo-piccolo);
     color: var(--colore-su-superficie-variante);
   }

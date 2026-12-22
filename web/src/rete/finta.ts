@@ -17,6 +17,7 @@ export interface Traccia {
 }
 
 export class ReteFinta implements Rete {
+  supportata = true;
   /** Tutto cio' che e' passato sulla rete, nella forma serializzata. */
   readonly traccia: Traccia[] = [];
   /** Se impostato, ogni nuovo collegamento fallisce cosi'. */

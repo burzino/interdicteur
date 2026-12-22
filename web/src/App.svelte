@@ -14,6 +14,7 @@
   import Riepilogo from "./ui/schermate/Riepilogo.svelte";
   import Turno from "./ui/schermate/Turno.svelte";
   import { mantieniSchermoAcceso } from "./ui/schermo";
+  import { partiCaricate, riprovaCaricamento } from "./ui/riprova";
   import { t } from "./ui/testi";
 
   const partita = $derived(stato.partita);
@@ -41,6 +42,12 @@
     };
   });
 
+  let riprovando = $state(false);
+  async function riprova(): Promise<void> {
+    riprovando = true;
+    riprovando = await riprovaCaricamento(partiCaricate(), fetch, () => location.reload());
+  }
+
   function esci(): void {
     stato.chiediUscita = false;
     rotte.vaiAllaHome();
@@ -63,9 +70,9 @@
     <Bigliettini />
   {:catch}
     <Pagina titolo={t.bigliettini} onIndietro={() => rotte.vaiAllaHome()}>
-      <p role="alert">{t.caricamentoFallito}</p>
+      <p role="alert">{riprovando ? t.caricamento : t.caricamentoFallito}</p>
       {#snippet piede()}
-        <Pulsante onClick={() => location.reload()}>{t.ricarica}</Pulsante>
+        <Pulsante disabilitato={riprovando} onClick={() => void riprova()}>{t.riprova}</Pulsante>
       {/snippet}
     </Pagina>
   {/await}

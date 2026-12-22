@@ -97,6 +97,7 @@
   }
   h1 {
     font: var(--testo-display);
+    font-size: min(2.75rem, 14vw); /* con il testo molto ingrandito resta nello schermo */
     color: var(--colore-primario);
   }
   .hero p {

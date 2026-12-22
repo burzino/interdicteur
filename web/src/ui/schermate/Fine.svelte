@@ -53,6 +53,7 @@
   }
   h2 {
     font: var(--testo-nome-grande);
+    font-size: min(2.25rem, 11vw); /* "Squadra 1" intero anche con il testo molto ingrandito */
     color: var(--colore-primario);
     overflow-wrap: anywhere;
   }
