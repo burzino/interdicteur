@@ -7,6 +7,8 @@ Gioco di gruppo in italiano per 2-4 squadre, senza account. È una PWA con due m
 
 Bigliettini non ha un server proprio: usa il broker pubblico di PeerJS e i suoi server STUN e TURN gratuiti, senza garanzie. Se il TURN non risponde, alcune reti (rete mobile, Wi-Fi aziendali o di locali) possono impedire il collegamento: di solito basta mettersi sullo stesso Wi-Fi.
 
+**Si gioca su https://burzi.eu/interdicteur/**
+
 ## Avvio
 
 Serve Node 24.
@@ -21,6 +23,10 @@ npm run preview  # prova la build, service worker compreso
 ```
 
 Per provare Bigliettini senza il broker pubblico, avviane uno locale (`npx peer --port 9000`) e lancia `dev` o `build` con `VITE_BROKER=localhost:9000`. Bastano più finestre con profili separati: due schede dello stesso profilo sono lo stesso giocatore.
+
+## Pubblicazione
+
+Ogni push su `main` avvia `.github/workflows/pages.yml`: test, controllo dei tipi, build e deploy su GitHub Pages. Se un passo fallisce non si pubblica nulla. Il dominio arriva dal repository `burzino.github.io`: qui non serve un `CNAME`.
 
 ## Documenti
 

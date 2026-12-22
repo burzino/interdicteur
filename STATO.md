@@ -9,10 +9,9 @@ Aggiornato il 2026-12-22.
   - Classica (anche ad alto contrasto): partita intera con pausa, ricaricamento, correzione e doppio spareggio; riapertura offline; nessuna richiesta di rete esterna.
   - Bigliettini, broker locale, 4 contesti separati: tre manche, ricaricamento del suggeritore e dell'host, correzioni, rivincita, chiusura; errori d'ingresso, rimozione, salto, uscita e rientro; broker perso e ritrovato; app in secondo piano (simulato).
   - Bigliettini, broker pubblico, stesso computer: ingresso di 4 giocatori e inizio del turno.
-- Workflow di GitHub Pages scritto, mai eseguito.
+- **Online** su https://burzi.eu/interdicteur/ dal 2026-12-22, con deploy automatico a ogni push su `main` e voce nella home di burzi.eu. Verificati online: manifest, icone, service worker, riapertura offline, avvio di una partita Classica, ingresso in una stanza con il link d'invito.
 
 ## Da fare
-- Creare il repository (`main`) e attivare Pages con sorgente GitHub Actions. Finché manca, niente è pubblicato.
 - Provare su telefoni reali:
   - **iOS (Safari e app installata)**: audio dopo il primo tocco, dopo una chiamata e con l'interruttore silenzioso; schermo acceso; assenza di vibrazione; gesto Indietro dal bordo; aree sicure.
   - **Android (Chrome e app installata)**: vibrazione, schermo acceso, tasto Indietro, blocco schermo a metà turno, icona adattiva.
